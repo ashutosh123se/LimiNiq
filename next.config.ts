@@ -60,6 +60,9 @@ const nextConfig: NextConfig = {
         destination: "/blog/category/:slug",
         permanent: true,
       },
+      // Auth portal aliases
+      { source: "/login", destination: "/admin/login", permanent: false },
+      { source: "/signin", destination: "/admin/login", permanent: false },
       // Legacy / friendly aliases for continuity
       { source: "/blog/headless-commerce-2024", destination: "/blog/headless-commerce-2026", permanent: true },
       { source: "/blog/category/engineering", destination: "/blog/category/software", permanent: true },

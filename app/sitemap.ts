@@ -160,9 +160,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },
-    // Dedicated high-intent service landing pages
+    // Dedicated high-intent regional service landing pages
     {
       url: `${baseUrl}/services/custom-software-development-delhi`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/services/custom-software-development-dubai`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/services/custom-software-development-london`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/services/custom-software-development-usa`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.85,
