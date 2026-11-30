@@ -323,35 +323,53 @@ export function ContactPage({ initialServiceSlug }: { initialServiceSlug?: strin
                   </ul>
                 </div>
 
-                {/* Scheduler Embed or Direct Cal link */}
+                {/* Direct Consultation & Scheduling Options */}
                 <div className="rounded-2xl border border-[var(--border-subtle)] bg-bg-elevated p-6 text-center">
                   <div className="mx-auto max-w-md">
                     <span className="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-[var(--signal-muted)] text-[var(--signal)] mb-4">
                       <Clock size={24} />
                     </span>
                     <h3 className="font-heading text-lg font-bold text-text-primary">
-                      Select Your Preferred Time Slot
+                      Connect Directly with Our Lead Engineers
                     </h3>
                     <p className="mt-2 text-xs text-text-secondary leading-relaxed">
-                      Our live calendar automatically adapts to your local timezone across US East (EST), UK (GMT), Europe (CET), and UAE (GST).
+                      We offer live timezone overlap across US East (EST), UK (GMT), Europe (CET), and UAE (GST). Choose the fastest way to connect below:
                     </p>
 
                     <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                       <a
-                        href="https://cal.com/liminiq/discovery"
+                        href={`https://wa.me/919431471654?text=${encodeURIComponent(
+                          "Hi LIMINIQ, I would like to schedule a 30-min technical discovery call for my project."
+                        )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary w-full sm:w-auto justify-center"
+                        className="btn-primary w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-500/20"
                       >
-                        <Calendar size={16} /> Open Interactive Calendar
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" /> Chat on WhatsApp
                       </a>
                       <button
                         type="button"
                         onClick={() => setActiveTab("brief")}
                         className="btn-secondary w-full sm:w-auto justify-center text-xs"
                       >
-                        Prefer writing? Submit Brief
+                        <Sparkles size={14} /> Submit Project Brief
                       </button>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-center gap-4 text-xs text-text-secondary">
+                      <a
+                        href={`tel:${SITE_CONTACT.phoneTel}`}
+                        className="inline-flex items-center gap-1.5 hover:text-text-primary transition-colors"
+                      >
+                        <Phone size={13} className="text-[var(--signal)]" /> {SITE_CONTACT.phoneDisplay}
+                      </a>
+                      <span className="text-[var(--border-subtle)]">•</span>
+                      <a
+                        href={`mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent("Technical Discovery Inquiry")}`}
+                        className="inline-flex items-center gap-1.5 hover:text-text-primary transition-colors"
+                      >
+                        <Mail size={13} className="text-[var(--signal)]" /> {SITE_CONTACT.email}
+                      </a>
                     </div>
 
                     <p className="mt-4 text-[11px] text-text-muted">
