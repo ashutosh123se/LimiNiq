@@ -169,7 +169,8 @@ export function InteractiveScheduler() {
       if (res.ok) {
         setStep("success");
       } else {
-        setErrorMsg("Failed to dispatch meeting request. Please try again or message via WhatsApp.");
+        const errorData = await res.json().catch(() => ({}));
+        setErrorMsg(errorData.error || "Failed to dispatch meeting request. Please try again or message via WhatsApp.");
       }
     } catch {
       setErrorMsg("Network error. Please try again or email us directly at hello@liminiq.com.");
