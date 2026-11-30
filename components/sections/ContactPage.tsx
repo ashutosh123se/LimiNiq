@@ -25,6 +25,7 @@ import { SITE_CONTACT, SITE_SOCIAL } from "@/lib/site";
 import { WHATSAPP_URL } from "@/data/navigation";
 import { isContactServiceSlug } from "@/lib/contactServices";
 import { InternationalWorkflow } from "@/components/sections/InternationalWorkflow";
+import { InteractiveScheduler } from "@/components/sections/InteractiveScheduler";
 
 const AUDIT_SERVICE_SLUG = "website-ecommerce";
 
@@ -279,108 +280,7 @@ export function ContactPage({ initialServiceSlug }: { initialServiceSlug?: strin
             </div>
 
             {activeTab === "schedule" ? (
-              /* Cal.com / Scheduler Embed Card */
-              <div className="glass-card-premium rounded-2xl p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 mb-6">
-                  <div>
-                    <span className="pill-badge mb-2 inline-flex !text-[11px]">
-                      <Video size={12} className="text-[var(--signal)]" /> Google Meet / Zoom Video
-                    </span>
-                    <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
-                      Technical Discovery Session
-                    </h2>
-                    <p className="mt-1 text-xs text-text-muted">
-                      30 minutes · 1-on-1 with Lead Technical Architect · 100% Confidential
-                    </p>
-                  </div>
-                  <span className="hidden sm:flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-muted)] text-[var(--accent)]">
-                    <Calendar size={24} />
-                  </span>
-                </div>
-
-                {/* What we cover */}
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-bg-secondary/60 p-4 mb-6">
-                  <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-text-muted mb-3">
-                    What we cover during this call:
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-text-secondary">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 size={14} className="text-[var(--signal)] shrink-0 mt-0.5" />
-                      <span>Technical feasibility & system architecture</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 size={14} className="text-[var(--signal)] shrink-0 mt-0.5" />
-                      <span>AI model selection & automation stack</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 size={14} className="text-[var(--signal)] shrink-0 mt-0.5" />
-                      <span>Fixed milestone roadmap & timeline estimate</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 size={14} className="text-[var(--signal)] shrink-0 mt-0.5" />
-                      <span>Zero sales pitch — talk directly with engineers</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Direct Consultation & Scheduling Options */}
-                <div className="rounded-2xl border border-[var(--border-subtle)] bg-bg-elevated p-6 text-center">
-                  <div className="mx-auto max-w-md">
-                    <span className="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-[var(--signal-muted)] text-[var(--signal)] mb-4">
-                      <Clock size={24} />
-                    </span>
-                    <h3 className="font-heading text-lg font-bold text-text-primary">
-                      Connect Directly with Our Lead Engineers
-                    </h3>
-                    <p className="mt-2 text-xs text-text-secondary leading-relaxed">
-                      We offer live timezone overlap across US East (EST), UK (GMT), Europe (CET), and UAE (GST). Choose the fastest way to connect below:
-                    </p>
-
-                    <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-                      <a
-                        href={`https://wa.me/919431471654?text=${encodeURIComponent(
-                          "Hi LIMINIQ, I would like to schedule a 30-min technical discovery call for my project."
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-500/20"
-                      >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" /> Chat on WhatsApp
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("brief")}
-                        className="btn-secondary w-full sm:w-auto justify-center text-xs"
-                      >
-                        <Sparkles size={14} /> Submit Project Brief
-                      </button>
-                    </div>
-
-                    <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-center gap-4 text-xs text-text-secondary">
-                      <a
-                        href={`tel:${SITE_CONTACT.phoneTel}`}
-                        className="inline-flex items-center gap-1.5 hover:text-text-primary transition-colors"
-                      >
-                        <Phone size={13} className="text-[var(--signal)]" /> {SITE_CONTACT.phoneDisplay}
-                      </a>
-                      <span className="text-[var(--border-subtle)]">•</span>
-                      <a
-                        href={`mailto:${SITE_CONTACT.email}?subject=${encodeURIComponent("Technical Discovery Inquiry")}`}
-                        className="inline-flex items-center gap-1.5 hover:text-text-primary transition-colors"
-                      >
-                        <Mail size={13} className="text-[var(--signal)]" /> {SITE_CONTACT.email}
-                      </a>
-                    </div>
-
-                    <p className="mt-4 text-[11px] text-text-muted">
-                      Need custom NDA signed prior to the call? Email us at{" "}
-                      <a href={`mailto:${SITE_CONTACT.email}`} className="text-[var(--accent)] underline">
-                        {SITE_CONTACT.email}
-                      </a>
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <InteractiveScheduler />
             ) : submitState === "success" ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
